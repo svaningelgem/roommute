@@ -69,7 +69,9 @@ fn explain(code: u32) -> Option<&'static str> {
         // register these) whose DLL Windows cannot load. Opening the format
         // for the device pulls that chain in, which is why it surfaces here.
         0x8007_007E => {
-            "this microphone could not be opened — Windows could not load one of its              effect DLLs. Pick a different microphone from the tray menu; turning off              that device's audio enhancements also fixes it"
+            "this microphone could not be opened — Windows could not load one of its \
+             effect DLLs. Pick a different microphone from the tray menu; turning off \
+             that device's audio enhancements also fixes it"
         }
         _ => return None,
     })
@@ -139,6 +141,18 @@ mod tests {
             !text.contains("specified module could not be found"),
             "Windows' own wording reads as a missing RoomMute DLL: {text}"
         );
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn wrapped_explanations_have_no_gap_where_the_line_broke() {
+        for code in [0x8007_0005, 0x8007_007E] {
+            let text = explain(code).unwrap();
+            assert!(
+                !text.contains("  "),
+                "run of spaces in 0x{code:08X}: {text}"
+            );
+        }
     }
 
     #[cfg(windows)]
