@@ -11,3 +11,6 @@ models/dfn3/** -text
 *.mp4 binary
 *.onnx binary
 *.tar.gz binary
+
+# Bash reads a CR as part of the command, and Windows checkouts add one.
+*.sh text eol=lf

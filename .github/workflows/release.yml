@@ -57,15 +57,8 @@ jobs:
       # a real session, and they refuse to skip when CI is set.
       - name: Fetch ONNX Runtime
         shell: bash
-        run: |
-          # MIT licensed and redistributable, so it ships inside the installer.
-          # Pinned: ort 2.0.0-rc.10 speaks ONNX Runtime API version 22 = 1.22.x.
-          curl -sSfL -o ort.zip \
-            https://github.com/microsoft/onnxruntime/releases/download/v1.22.0/onnxruntime-win-x64-1.22.0.zip
-          unzip -q ort.zip
-          mkdir -p target/debug target/release
-          cp onnxruntime-win-x64-1.22.0/lib/onnxruntime.dll target/debug/
-          cp onnxruntime-win-x64-1.22.0/lib/onnxruntime.dll target/release/
+        # MIT licensed and redistributable, so it ships inside the installer.
+        run: scripts/fetch-onnxruntime.sh target/debug target/release
 
       # The same gates as CI. A tag should never publish something that
       # wouldn't have passed a pull request.
