@@ -6,7 +6,7 @@
 set -euo pipefail
 
 curl -sSfL -o ort.nupkg https://www.nuget.org/api/v2/package/Microsoft.ML.OnnxRuntime/1.22.0
-unzip -q -o -j ort.nupkg runtimes/win-x64/native/onnxruntime.dll
+7z e -y -bso0 ort.nupkg runtimes/win-x64/native/onnxruntime.dll
 for dir in "$@"; do
   mkdir -p "$dir"
   cp onnxruntime.dll "$dir/"
