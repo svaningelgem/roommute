@@ -42,7 +42,7 @@ jobs:
       # quietly reducing what CI covers.
       - name: Fetch ONNX Runtime
         shell: bash
-        run: scripts/fetch-onnxruntime.sh target/debug
+        run: .github/scripts/fetch-onnxruntime.sh target/debug
 
       - name: Test
         run: cargo test --all-features
@@ -65,7 +65,7 @@ jobs:
       # would skip and the coverage number would silently drop.
       - name: Fetch ONNX Runtime
         shell: bash
-        run: scripts/fetch-onnxruntime.sh target/debug
+        run: .github/scripts/fetch-onnxruntime.sh target/debug
 
       - name: Measure coverage
         # A ratchet, not a target. The threshold is the level already reached,

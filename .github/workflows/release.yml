@@ -58,7 +58,7 @@ jobs:
       - name: Fetch ONNX Runtime
         shell: bash
         # MIT licensed and redistributable, so it ships inside the installer.
-        run: scripts/fetch-onnxruntime.sh target/debug target/release
+        run: .github/scripts/fetch-onnxruntime.sh target/debug target/release
 
       # The same gates as CI. A tag should never publish something that
       # wouldn't have passed a pull request.
